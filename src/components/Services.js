@@ -5,45 +5,21 @@ import '../assets/css/responsive.css';
 import services_1 from '../assets/images/services_1.png';
 import service_icon from '../assets/images/icon.svg';
 import service_image from '../assets/images/services_2.png';
+import { SERVICE_AREA_AND, SERVICE_AREA_SHORT, areaServedSchema } from '../constants/business';
 
 const Services = () => {
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "Service",
     "name": "ABA Therapy Services",
-    "description": "Comprehensive Applied Behavior Analysis therapy services for children and families in San Jose, Santa Clara, and the Bay Area, CA.",
+    "description": `Comprehensive Applied Behavior Analysis therapy services for children and families in ${SERVICE_AREA_AND}, CA.`,
     "provider": {
       "@type": "Organization",
       "name": "Ohana Therapies",
       "sameAs": "https://www.ohanatherapies.com"
     },
     "serviceType": "Applied Behavior Analysis (ABA) Therapy",
-    "areaServed": [
-      {
-        "@type": "City",
-        "name": "San Jose",
-        "containedInPlace": {
-          "@type": "State",
-          "name": "California"
-        }
-      },
-      {
-        "@type": "City",
-        "name": "Santa Clara",
-        "containedInPlace": {
-          "@type": "State",
-          "name": "California"
-        }
-      },
-      {
-        "@type": "Place",
-        "name": "Bay Area",
-        "containedInPlace": {
-          "@type": "State",
-          "name": "California"
-        }
-      }
-    ],
+    "areaServed": areaServedSchema,
     "hasOfferCatalog": {
       "@type": "OfferCatalog",
       "name": "ABA Therapy Services",
@@ -52,8 +28,8 @@ const Services = () => {
           "@type": "Offer",
           "itemOffered": {
             "@type": "Service",
-            "name": "In-Home ABA Therapy San Jose",
-            "description": "Personalized ABA therapy sessions conducted in the comfort of your home in San Jose and Santa Clara"
+            "name": "In-Home ABA Therapy",
+            "description": `Personalized ABA therapy sessions conducted in the comfort of your home in ${SERVICE_AREA_SHORT}`
           }
         },
         {
@@ -90,7 +66,7 @@ const Services = () => {
             <div className="service_img">
               <img 
                 src={services_1} 
-                alt="ABA therapy session in progress" 
+                alt="In-home ABA therapy session with a child" 
                 width="600" 
                 height="400"
                 loading="lazy"
@@ -103,15 +79,14 @@ const Services = () => {
           <div className="col-md-6 col-12 order-md-1">
             <div className="service_content">
               <h3 className="service_title">Where are the services provided:</h3>
-              <h4 className="service_sub">We come to you in San Jose & Santa Clara!</h4>
+              <h4 className="service_sub">We come to you in {SERVICE_AREA_SHORT}</h4>
               <p className="service_text">
-                Your Ohana Therapist meets you where you are throughout San Jose, Santa Clara, and the Bay Area - whether it's caregiver's home, or a
-                typically attended setting, such as a preschool or daycare. We work around your busy
-                schedule and provide in-home ABA therapy care in your
-                own home, where your child feels the most comfortable.
+                Your Ohana Therapist meets you where you are throughout {SERVICE_AREA_AND} —
+                usually in your home, and when appropriate in a typically attended setting such as a preschool or daycare.
+                We work around your busy schedule and provide in-home ABA therapy where your child feels most comfortable.
               </p>
               <p className="service_text">
-                Serving families across San Jose, Santa Clara, and surrounding communities with compassionate, expert autism therapy services.
+                Ohana Therapies is fully home-based: there is no public clinic or office visit. Serving families in {SERVICE_AREA_AND}.
               </p>
             </div>
           </div>
@@ -121,7 +96,7 @@ const Services = () => {
             <div className="service_img">
               <img 
                 src={service_image} 
-                alt="Personalized ABA therapy approach" 
+                alt="Personalized play-based ABA therapy at home" 
                 width="600"
                 height="400"
                 loading="lazy"
@@ -141,7 +116,7 @@ const Services = () => {
                 We make sure that families are truly listened to and are kept at the heart of all
                 decision-making; how a service is provided and organized. We focus on skills and
                 behaviors that are socially
-                significant for the child and the their families.
+                significant for the child and their families.
               </p>
             </div>
           </div>

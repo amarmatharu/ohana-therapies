@@ -163,31 +163,8 @@ const Careers = () => {
     }
   };
 
-  const structuredData = {
-    "@context": "https://schema.org",
-    "@type": "JobPosting",
-    "title": "Behavior Interventionist",
-    "description": "Join our team providing ABA therapy services in San Jose and Santa Clara",
-    "hiringOrganization": {
-      "@type": "Organization",
-      "name": "Ohana Therapies",
-      "sameAs": "https://www.ohanatherapies.com"
-    },
-    "jobLocation": {
-      "@type": "Place",
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "San Jose",
-        "addressRegion": "CA",
-        "addressCountry": "US"
-      }
-    }
-  };
-
   return (
     <section className="page-section" id="careers_sec">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
-      
       <div className="container">
         <div className="cm_sec_ttile">
           <div className="sec_ttile">
@@ -202,14 +179,14 @@ const Careers = () => {
         <div className="row">
           <div className="col-md-6 col-12">
             <div className="careers_content_wrap">
-              <h2 className="careers_title">We're Hiring!</h2>
+              <h3 className="careers_title">We're Hiring!</h3>
               
               <div className="job_listing_item">
                 <h3 className="careers_text" style={{ fontSize: '22px', fontWeight: '700', color: '#EE5066', marginBottom: '10px' }}>
                   Behavior Interventionist (BI)
                 </h3>
                 <p className="careers_text">
-                  <span>Location:</span> San Jose & Santa Clara, CA<br />
+                  <span>Service area:</span> San Jose, Santa Clara, Fremont &amp; Milpitas (in-home)<br />
                   <span>Type:</span> Full-Time / Part-Time<br />
                   <span>Experience:</span> Entry Level (Training Provided)
                 </p>
@@ -220,7 +197,7 @@ const Careers = () => {
                   Board Certified Behavior Analyst (BCBA)
                 </h3>
                 <p className="careers_text">
-                  <span>Location:</span> San Jose & Santa Clara, CA<br />
+                  <span>Service area:</span> San Jose, Santa Clara, Fremont &amp; Milpitas (in-home)<br />
                   <span>Type:</span> Full-Time<br />
                   <span>Experience:</span> BCBA Certification Required
                 </p>

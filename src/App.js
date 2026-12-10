@@ -47,11 +47,6 @@ function AppContent() {
       <meta name="apple-mobile-web-app-capable" content="yes" />
       <meta name="apple-mobile-web-app-status-bar-style" content="default" />
       <meta name="apple-mobile-web-app-title" content="Ohana Therapies" />
-      
-      {/* iOS App Links */}
-      <meta property="al:ios:url" content="ohanatherapies://app" />
-      <meta property="al:ios:app_store_id" content="123456789" />
-      <meta property="al:ios:app_name" content="Ohana Therapies" />
     </Helmet>
     <div className="light-mode">
       <div className="main_wrapper">
@@ -83,9 +78,8 @@ function AppContent() {
             element={
               <>
                 <SEO
-                  title="Join the Waitlist | ABA Therapy in San Jose & Santa Clara"
-                  description="Join the Ohana Therapies waitlist for in-home ABA therapy, autism support, and compassionate family-centered care in San Jose and Santa Clara."
-                  keywords="ABA waitlist San Jose, autism therapy waitlist Santa Clara, join ABA therapy waitlist, in-home ABA therapy waitlist"
+                  title="Join the ABA Therapy Waitlist | Ohana Therapies"
+                  description="Join the Ohana Therapies waitlist for in-home ABA therapy in San Jose, Santa Clara, Fremont & Milpitas. We will confirm your spot and check insurance."
                   type="website"
                   image="https://www.ohanatherapies.com/logo512.png"
                   breadcrumbs={[{ name: 'Home', url: 'https://www.ohanatherapies.com' }, { name: 'Waitlist', url: 'https://www.ohanatherapies.com/waitlist' }]}

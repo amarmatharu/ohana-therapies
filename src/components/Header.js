@@ -5,6 +5,7 @@ import logo from "../assets/images/logo.png";
 import call_top from "../assets/images/call-top.svg";
 import email_top from "../assets/images/email-top.svg";
 import WaitlistButton from "./WaitlistButton";
+import { BUSINESS_PHONE_DISPLAY, BUSINESS_PHONE_TEL, BUSINESS_EMAIL } from "../constants/business";
 
 const Header = () => {
   const location = useLocation();
@@ -68,11 +69,11 @@ const Header = () => {
       <div id="top_bar">
         <div className="container">
           <div className="contact_text">
-            <a href="tel:4849850189" aria-label="Call Ohana Therapies">
-              <img src={call_top} alt="Call Icon" loading="lazy" /> (484) 985 0189
+            <a href={`tel:${BUSINESS_PHONE_TEL}`} aria-label="Call Ohana Therapies">
+              <img src={call_top} alt="Call Icon" loading="lazy" /> {BUSINESS_PHONE_DISPLAY}
             </a>
-            <a href="mailto:info@ohanatherapies.com" aria-label="Email Ohana Therapies">
-              <img src={email_top} alt="Email Icon" loading="lazy" /> info@ohanatherapies.com
+            <a href={`mailto:${BUSINESS_EMAIL}`} aria-label="Email Ohana Therapies">
+              <img src={email_top} alt="Email Icon" loading="lazy" /> {BUSINESS_EMAIL}
             </a>
             {!isWaitlistPage && (
               <div className="header-buttons">

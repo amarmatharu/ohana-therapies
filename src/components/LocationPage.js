@@ -4,6 +4,13 @@ import SEO from './SEO';
 import Header from './Header';
 import Footer from './Footer';
 import '../assets/css/location.css';
+import {
+  BUSINESS_PHONE_DISPLAY,
+  BUSINESS_PHONE_E164,
+  BUSINESS_PHONE_TEL,
+  BUSINESS_URL,
+  INSURANCE_PLANS_SHORT,
+} from '../constants/business';
 
 const LocationPage = ({ location }) => {
   const {
@@ -11,7 +18,6 @@ const LocationPage = ({ location }) => {
     city,
     title,
     description,
-    keywords,
     intro,
     areasLine,
     neighborhoods,
@@ -28,10 +34,10 @@ const LocationPage = ({ location }) => {
     name: `ABA Therapy in ${city}, CA`,
     description,
     provider: {
-      '@type': 'LocalBusiness',
+      '@type': ['MedicalBusiness', 'LocalBusiness'],
       name: 'Ohana Therapies',
-      url: 'https://www.ohanatherapies.com',
-      telephone: '+1-484-985-0189',
+      url: BUSINESS_URL,
+      telephone: BUSINESS_PHONE_E164,
     },
     areaServed: {
       '@type': 'City',
@@ -55,12 +61,11 @@ const LocationPage = ({ location }) => {
       <SEO
         title={title}
         description={description}
-        keywords={keywords}
         type="website"
-        image="https://www.ohanatherapies.com/logo512.png"
+        image={`${BUSINESS_URL}/logo512.png`}
         structuredData={[serviceSchema, faqSchema]}
         breadcrumbs={[
-          { name: 'Home', url: 'https://www.ohanatherapies.com' },
+          { name: 'Home', url: BUSINESS_URL },
           { name: `ABA Therapy in ${city}`, url },
         ]}
       />
@@ -78,8 +83,8 @@ const LocationPage = ({ location }) => {
               <Link to="/waitlist" className="cm_btn cm_btn_primary" aria-label={`Join the waitlist for ABA therapy in ${city}`}>
                 Join the Waitlist
               </Link>
-              <a href="tel:4849850189" className="cm_btn cm_btn_secondary" aria-label="Call Ohana Therapies">
-                Call (484) 985-0189
+              <a href={`tel:${BUSINESS_PHONE_TEL}`} className="cm_btn cm_btn_secondary" aria-label="Call Ohana Therapies">
+                Call {BUSINESS_PHONE_DISPLAY}
               </a>
             </div>
           </div>
@@ -117,7 +122,7 @@ const LocationPage = ({ location }) => {
               </div>
               <div className="location_service_card">
                 <h3>Insurance Support</h3>
-                <p>We accept most major plans — including Santa Clara Family Health Plan, Cigna, and Anthem — and handle the paperwork for you.</p>
+                <p>We accept {INSURANCE_PLANS_SHORT} and handle the paperwork for you. Don’t see your plan? Contact us to ask about coverage options.</p>
               </div>
             </div>
           </div>

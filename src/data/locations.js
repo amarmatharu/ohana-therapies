@@ -1,19 +1,18 @@
 // Per-city content for location landing pages. Each page has unique copy and
 // neighborhoods so the pages are genuinely distinct (not thin "doorway" pages).
+// Service area is ONLY San Jose, Santa Clara, Fremont, and Milpitas.
 
 const locations = [
   {
     slug: 'aba-therapy-san-jose',
     city: 'San Jose',
-    title: 'ABA Therapy in San Jose, CA | In-Home Autism Services | Ohana Therapies',
+    title: 'In-Home ABA Therapy in San Jose, CA | Ohana Therapies',
     description:
-      'In-home ABA therapy for children with autism across San Jose, CA. Ohana Therapies offers individualized, family-centered care with insurance support. Now accepting new families.',
-    keywords:
-      'ABA therapy San Jose, autism therapy San Jose, in-home ABA San Jose, applied behavior analysis San Jose, autism services San Jose CA',
+      'In-home ABA therapy for children with autism across San Jose, CA. Family-centered care with insurance support. Join the Ohana Therapies waitlist.',
     intro:
-      'Ohana Therapies brings compassionate, in-home ABA (Applied Behavior Analysis) therapy to families throughout San Jose. As the largest city in the Bay Area, San Jose is home to a diverse community of families seeking expert autism support — and our team comes directly to you, delivering individualized care in the environment where your child feels most comfortable.',
+      'Ohana Therapies brings compassionate, in-home ABA (Applied Behavior Analysis) therapy to families throughout San Jose. Our therapists come to you — there is no public clinic — so your child receives individualized care in the environment where they feel most comfortable.',
     areasLine:
-      'We serve families across every corner of San Jose, from the historic neighborhoods on the west side to the growing communities in the east and south.',
+      'We serve families across San Jose, from the historic neighborhoods on the west side to the growing communities in the east and south.',
     neighborhoods: [
       'Willow Glen',
       'Almaden Valley',
@@ -44,13 +43,11 @@ const locations = [
   {
     slug: 'aba-therapy-santa-clara',
     city: 'Santa Clara',
-    title: 'ABA Therapy in Santa Clara, CA | In-Home Autism Care | Ohana Therapies',
+    title: 'In-Home ABA Therapy in Santa Clara, CA | Ohana',
     description:
-      'Family-centered, in-home ABA therapy for children with autism in Santa Clara, CA. Ohana Therapies provides individualized programs and insurance support. Join our waitlist.',
-    keywords:
-      'ABA therapy Santa Clara, autism therapy Santa Clara, in-home ABA Santa Clara, applied behavior analysis Santa Clara, autism services Santa Clara CA',
+      'Family-centered, in-home ABA therapy for children with autism in Santa Clara, CA. Insurance support available. Join the Ohana Therapies waitlist.',
     intro:
-      'Ohana Therapies provides in-home ABA therapy for children with autism throughout Santa Clara. In the heart of Silicon Valley, Santa Clara families balance busy schedules — so our in-home model removes the clinic commute and fits therapy into the rhythm of your day, right where your child lives and plays.',
+      'Ohana Therapies provides in-home ABA therapy for children with autism throughout Santa Clara. Our in-home model removes the clinic commute and fits therapy into the rhythm of your day, right where your child lives and plays.',
     areasLine:
       'From the neighborhoods around Santa Clara University to the newer communities near Rivermark and along El Camino Real, our team serves families across the city.',
     neighborhoods: [
@@ -73,20 +70,18 @@ const locations = [
       {
         question: 'Do you accept insurance for ABA therapy in Santa Clara?',
         answer:
-          'We work with most major plans, including Santa Clara Family Health Plan, Cigna, and Anthem, and we handle the insurance paperwork so you can focus on your child.',
+          'We currently accept Santa Clara Family Health Plan, Cigna, and Anthem, and we handle the insurance paperwork so you can focus on your child. Contact us if your plan is not listed.',
       },
     ],
   },
   {
     slug: 'aba-therapy-fremont',
     city: 'Fremont',
-    title: 'ABA Therapy in Fremont, CA | In-Home Autism Services | Ohana Therapies',
+    title: 'In-Home ABA Therapy in Fremont, CA | Ohana Therapies',
     description:
-      'In-home ABA therapy for children with autism in Fremont, CA. Ohana Therapies delivers individualized, family-centered autism care with insurance support. Now accepting families.',
-    keywords:
-      'ABA therapy Fremont, autism therapy Fremont, in-home ABA Fremont, applied behavior analysis Fremont, autism services Fremont CA',
+      'In-home ABA therapy for children with autism in Fremont, CA. Individualized, family-centered autism care with insurance support. Join our waitlist.',
     intro:
-      'Ohana Therapies offers in-home ABA therapy for children with autism throughout Fremont. As one of the East Bay’s most family-oriented cities, Fremont is home to a vibrant, multicultural community — and our team provides culturally sensitive, individualized autism support in the comfort of your own home.',
+      'Ohana Therapies offers in-home ABA therapy for children with autism throughout Fremont. Our team provides individualized autism support in the comfort of your own home — no public clinic visit required.',
     areasLine:
       'We serve families across Fremont’s districts, from the historic Niles and Centerville areas to the growing communities near Warm Springs and Mission San Jose.',
     neighborhoods: [
@@ -99,7 +94,7 @@ const locations = [
       'Cherry-Guardino',
     ],
     whyCity:
-      'Fremont families appreciate that our therapists come to them and take the time to understand each family’s culture, language, and routines. Personalized, in-home ABA means your child learns real-world skills in the setting that matters most — home.',
+      'Fremont families appreciate that our therapists come to them and take the time to understand each family’s culture and routines. Personalized, in-home ABA means your child learns real-world skills in the setting that matters most — home.',
     faqs: [
       {
         question: 'Do you offer in-home ABA therapy in Fremont?',
@@ -110,6 +105,39 @@ const locations = [
         question: 'How do we get started with ABA therapy in Fremont?',
         answer:
           'Join our waitlist and our team will contact you to guide you through insurance verification, scheduling, and building your child’s individualized program.',
+      },
+    ],
+  },
+  {
+    slug: 'aba-therapy-milpitas',
+    city: 'Milpitas',
+    title: 'In-Home ABA Therapy in Milpitas, CA | Ohana Therapies',
+    description:
+      'In-home ABA therapy for children with autism in Milpitas, CA. Family-centered care with insurance support. Join the Ohana Therapies waitlist.',
+    intro:
+      'Ohana Therapies provides in-home ABA therapy for children with autism in Milpitas. Our therapists travel to your home so sessions fit naturally into your family’s day — there is no clinic drop-off or public office visit.',
+    areasLine:
+      'We serve families across Milpitas, including established neighborhoods near the Midtown area and communities throughout the city.',
+    neighborhoods: [
+      'Midtown Milpitas',
+      'North Milpitas',
+      'South Milpitas',
+      'McCarthy Ranch area',
+      'Calaveras area',
+      'Hillside neighborhoods',
+    ],
+    whyCity:
+      'Milpitas families choose Ohana for the same reason families in neighboring San Jose and Fremont do: consistent, in-home ABA with caregiver coaching, delivered by a team that comes to you.',
+    faqs: [
+      {
+        question: 'Do you provide in-home ABA therapy in Milpitas?',
+        answer:
+          'Yes. Ohana Therapies offers fully in-home ABA therapy for families living in Milpitas. Our therapists come to your home so your child can learn in a familiar setting.',
+      },
+      {
+        question: 'How do we get started with ABA therapy in Milpitas?',
+        answer:
+          'Join our waitlist and our team will reach out to walk you through insurance verification, scheduling, and next steps for your child’s program.',
       },
     ],
   },

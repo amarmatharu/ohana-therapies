@@ -2,6 +2,13 @@ import React, { useState } from 'react';
 import axios from 'axios';
 import config from '../config';
 import '../assets/css/style.css';
+import {
+  BUSINESS_EMAIL,
+  BUSINESS_HOURS,
+  BUSINESS_PHONE_DISPLAY,
+  BUSINESS_PHONE_TEL,
+  SERVICE_AREA_AND,
+} from '../constants/business';
 
 const Contact = () => {
   const [formData, setFormData] = useState({
@@ -95,9 +102,9 @@ const Contact = () => {
           : error.response.data.message || 'Something went wrong';
         setErrorMessage(errorData);
       } else if (error.message === 'Network Error') {
-        setErrorMessage('Unable to connect to server. Please try again or call us directly at (484) 985-0189.');
+        setErrorMessage(`Unable to connect to server. Please try again or call us directly at ${BUSINESS_PHONE_DISPLAY}.`);
       } else {
-        setErrorMessage('Something went wrong. Please try again or contact us directly at (484) 985-0189.');
+        setErrorMessage(`Something went wrong. Please try again or contact us directly at ${BUSINESS_PHONE_DISPLAY}.`);
       }
     } finally {
       setIsSubmitting(false);
@@ -217,15 +224,15 @@ const Contact = () => {
           <div className="col-md-6 col-12">
             <div className="contact_detail">
               <h2>Contact Details</h2>
-              <p><strong>Phone:</strong> <a href="tel:4849850189">(484) 985-0189</a></p>
-              <p><strong>Email:</strong> <a href="mailto:info@ohanatherapies.com">info@ohanatherapies.com</a></p>
-              <h2>Location</h2>
-              <p>Serving Contra Costa County: Danville, San Ramon.</p>
-              <p>Serving Alameda County: Pleasanton, Dublin, Livermore, Castro Valley, Fremont.</p>
-              <p>Serving Santa Clara County: San Jose, Santa Clara.</p>
+              <p><strong>Phone:</strong> <a href={`tel:${BUSINESS_PHONE_TEL}`}>{BUSINESS_PHONE_DISPLAY}</a></p>
+              <p><strong>Email:</strong> <a href={`mailto:${BUSINESS_EMAIL}`}>{BUSINESS_EMAIL}</a></p>
+              <h2>Service Area</h2>
+              <p>
+                Serving {SERVICE_AREA_AND}. Our therapists come to your home — there is no public clinic or office visit.
+              </p>
               <h2>Business Hours</h2>
-              <p><strong>Monday to Friday:</strong> 8:00 AM - 6:00 PM</p>
-              <p><strong>Saturday & Sunday:</strong> Closed</p>
+              <p><strong>{BUSINESS_HOURS.daysLabel}:</strong> {BUSINESS_HOURS.opensDisplay} - {BUSINESS_HOURS.closesDisplay}</p>
+              <p><strong>{BUSINESS_HOURS.weekendLabel}:</strong> {BUSINESS_HOURS.weekendStatus}</p>
             </div>
           </div>
         </div>
