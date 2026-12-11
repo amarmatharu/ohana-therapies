@@ -1,26 +1,20 @@
 import React from 'react';
 import '../assets/css/style.css';
 import services2Image from '../assets/images/services_2.png';
+import { SERVICE_AREA_AND, areaServedSchema } from '../constants/business';
 
 const Services2 = () => {
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "Service",
     "name": "ABA Therapy Programs",
-    "description": "Specialized ABA therapy programs focusing on social skills, communication, and behavior management.",
+    "description": `Specialized ABA therapy programs focusing on social skills, communication, and behavior management for families in ${SERVICE_AREA_AND}.`,
     "provider": {
       "@type": "Organization",
       "name": "Ohana Therapies",
       "sameAs": "https://www.ohanatherapies.com"
     },
-    "areaServed": {
-      "@type": "City",
-      "name": "Santa Clara",
-      "containedInPlace": {
-        "@type": "State",
-        "name": "California"
-      }
-    },
+    "areaServed": areaServedSchema,
     "hasOfferCatalog": {
       "@type": "OfferCatalog",
       "name": "Specialized ABA Programs",
@@ -59,7 +53,7 @@ const Services2 = () => {
             <div className="service_img">
               <img 
                 src={services2Image} 
-                alt="Child participating in social skills therapy" 
+                alt="Child practicing social and communication skills during in-home ABA" 
                 width="600" 
                 height="400"
                 loading="lazy"
@@ -68,7 +62,7 @@ const Services2 = () => {
           </div>
           <div className="col-md-6 col-12">
             <div className="service_content_wrap">
-              <h2 className="service_content_title">Our Specialized Programs</h2>
+              <h3 className="service_content_title">What these programs focus on</h3>
               <p className="service_dummy_content">
                 We offer targeted programs designed to address specific developmental needs and challenges.
               </p>

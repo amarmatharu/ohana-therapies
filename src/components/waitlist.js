@@ -1,8 +1,17 @@
 import React, { useState, useEffect } from "react";
 import { Plus, X, Check, Clock, Users, MapPin, Mail, Phone, User, Shield, Calendar, Heart, Loader2, ChevronRight } from "lucide-react";
 import axios from "axios";
+import {
+  BUSINESS_EMAIL,
+  BUSINESS_PHONE_DISPLAY,
+  INSURANCE_PLANS_SHORT,
+  SERVICE_AREA_AND,
+  SERVICE_AREA_SHORT,
+} from "../constants/business";
 
 const API_BASE_URL = "https://api.ohanabehavioralservice.com";
+const WAITLIST_STATUS_FALLBACK =
+  `Now scheduling intakes for families in ${SERVICE_AREA_AND}. Typical wait: about 2 weeks.`;
 
 // Inline styles
 const styles = {
@@ -468,8 +477,9 @@ export default function Waitlist() {
   const [location, setLocation] = useState("");
   const [phoneNumber, setPhoneNumber] = useState("");
   const [position, setPosition] = useState(null);
-  const [waitlistSize, setWaitlistSize] = useState(0);
+  const [waitlistSize, setWaitlistSize] = useState(null);
   const [estimatedWaitTime, setEstimatedWaitTime] = useState("");
+  const [waitlistStatsAvailable, setWaitlistStatsAvailable] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [showSuccessModal, setShowSuccessModal] = useState(false);
@@ -500,8 +510,12 @@ export default function Waitlist() {
       ]);
       setWaitlistSize(sizeResponse.data.size);
       setEstimatedWaitTime(waitTimeResponse.data.estimatedWaitTime);
+      setWaitlistStatsAvailable(true);
     } catch (error) {
       console.error("Error fetching waitlist data", error);
+      setWaitlistStatsAvailable(false);
+      setWaitlistSize(null);
+      setEstimatedWaitTime("");
     } finally {
       setIsLoading(false);
     }
@@ -606,13 +620,13 @@ export default function Waitlist() {
         <div style={styles.heroSection}>
           <div style={styles.badge}>
             <MapPin size={16} />
-            Serving San Jose, Santa Clara & the Bay Area
+            Serving {SERVICE_AREA_SHORT}
           </div>
           <h1 style={styles.title}>
             ABA Therapy <span style={styles.titleGradient}>Waitlist</span>
           </h1>
           <p style={styles.subtitle}>
-            Expert autism therapy services, in-home ABA therapy, and family support programs tailored to your child's unique needs.
+            In-home ABA therapy for children with autism in {SERVICE_AREA_AND}. Join the waitlist — it takes about 2 minutes.
           </p>
         </div>
 
@@ -628,7 +642,7 @@ export default function Waitlist() {
               <div style={styles.loader}>
                 <Loader2 size={32} color="#f43f5e" style={styles.spin} />
               </div>
-            ) : (
+            ) : waitlistStatsAvailable ? (
               <div style={styles.statsGrid}>
                 <div style={styles.statCard}>
                   <div style={styles.statHeader}>
@@ -653,10 +667,14 @@ export default function Waitlist() {
                     <span style={styles.statLabel}>Estimated Wait</span>
                   </div>
                   <p style={{ ...styles.statValue, fontSize: '18px' }}>
-                    {estimatedWaitTime || "Contact us for details"}
+                    {estimatedWaitTime || "About 2 weeks"}
                   </p>
                 </div>
               </div>
+            ) : (
+              <p style={{ margin: 0, color: '#4b5563', lineHeight: 1.6, fontSize: '16px' }}>
+                {WAITLIST_STATUS_FALLBACK}
+              </p>
             )}
           </div>
 
@@ -700,8 +718,8 @@ export default function Waitlist() {
         {/* Trust Badges */}
         <div style={styles.trustBadges}>
           {[
-            { icon: Shield, title: "Insurance Accepted", desc: "Most major plans covered" },
-            { icon: MapPin, title: "In-Home Services", desc: "Comfortable & convenient" },
+            { icon: Shield, title: "Insurance Accepted", desc: INSURANCE_PLANS_SHORT },
+            { icon: MapPin, title: "In-Home Services", desc: "Therapists come to your home" },
             { icon: Heart, title: "Family-Centered", desc: "Personalized care plans" }
           ].map((badge, index) => (
             <div key={index} style={styles.trustBadge}>
@@ -796,7 +814,7 @@ export default function Waitlist() {
                     type="text"
                     value={insurance}
                     onChange={(e) => { setInsurance(e.target.value); clearFieldError('insurance'); }}
-                    placeholder="e.g., Blue Shield, Kaiser, Medi-Cal"
+                    placeholder={`e.g., ${INSURANCE_PLANS_SHORT}`}
                     disabled={isSubmitting}
                     style={{...styles.input, ...(fieldErrors.insurance ? styles.inputError : {})}}
                   />
@@ -815,7 +833,7 @@ export default function Waitlist() {
                     type="text"
                     value={location}
                     onChange={(e) => { setLocation(e.target.value); clearFieldError('location'); }}
-                    placeholder="e.g., San Jose, Santa Clara"
+                    placeholder={`e.g., ${SERVICE_AREA_SHORT}`}
                     disabled={isSubmitting}
                     style={{...styles.input, ...(fieldErrors.location ? styles.inputError : {})}}
                   />
@@ -920,8 +938,8 @@ export default function Waitlist() {
               </div>
 
               <p style={styles.contactInfo}>
-                Questions? Call <span style={styles.contactBold}>(484) 985-0189</span> or email{" "}
-                <span style={styles.contactBold}>info@ohanatherapies.com</span>
+                Questions? Call <span style={styles.contactBold}>{BUSINESS_PHONE_DISPLAY}</span> or email{" "}
+                <span style={styles.contactBold}>{BUSINESS_EMAIL}</span>
               </p>
 
               <button

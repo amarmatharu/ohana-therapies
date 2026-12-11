@@ -1,6 +1,16 @@
 import React from 'react';
 import { Helmet } from 'react-helmet';
 import { useLocation } from 'react-router-dom';
+import {
+  BUSINESS_EMAIL,
+  BUSINESS_HOURS,
+  BUSINESS_NAME,
+  BUSINESS_PHONE_E164,
+  BUSINESS_URL,
+  SERVICE_AREA_AND,
+  SERVICE_AREA_SHORT,
+  areaServedSchema,
+} from '../constants/business';
 
 const SEO = ({ 
   title, 
@@ -12,7 +22,9 @@ const SEO = ({
   type = 'website'
 }) => {
   const location = useLocation();
-  const canonicalUrl = `https://www.ohanatherapies.com${location.pathname}`;
+  const pathname = location.pathname === '/' ? '/' : location.pathname.replace(/\/$/, '') || '/';
+  const canonicalUrl = `${BUSINESS_URL}${pathname === '/' ? '/' : pathname}`;
+  const shareImage = image || `${BUSINESS_URL}/logo512.png`;
 
   // Construct breadcrumb schema if provided
   const breadcrumbSchema = breadcrumbs ? {
@@ -26,71 +38,38 @@ const SEO = ({
     }))
   } : null;
 
-  // Core LocalBusiness Schema for San Jose & Santa Clara
+  // Service-area MedicalBusiness: no street address (home-based practice).
   const localBusinessSchema = {
     "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    "@id": "https://www.ohanatherapies.com/#organization",
-    "name": "Ohana Therapies",
+    "@type": ["MedicalBusiness", "LocalBusiness"],
+    "@id": `${BUSINESS_URL}/#organization`,
+    "name": BUSINESS_NAME,
     "alternateName": "Ohana ABA Therapy",
-    "description": "Leading ABA therapy provider serving San Jose and Santa Clara, CA. Expert autism therapy services, in-home ABA therapy, and family support programs.",
-    "url": "https://www.ohanatherapies.com",
-    "logo": "https://www.ohanatherapies.com/logo.png",
-    "image": "https://www.ohanatherapies.com/logo.png",
+    "description": `In-home ABA therapy for children with autism in ${SERVICE_AREA_AND}, California. Family-centered care with insurance support.`,
+    "url": BUSINESS_URL,
+    "logo": `${BUSINESS_URL}/logo.png`,
+    "image": `${BUSINESS_URL}/logo.png`,
     "priceRange": "$$",
-    "telephone": "+1-484-985-0189",
-    "email": "info@ohanatherapies.com",
-    "areaServed": [
-      {
-        "@type": "City",
-        "name": "San Jose",
-        "containedInPlace": {
-          "@type": "State",
-          "name": "California"
-        }
-      },
-      {
-        "@type": "City",
-        "name": "Santa Clara",
-        "containedInPlace": {
-          "@type": "State",
-          "name": "California"
-        }
-      },
-      {
-        "@type": "City",
-        "name": "Milpitas",
-        "containedInPlace": {
-          "@type": "State",
-          "name": "California"
-        }
-      },
-      {
-        "@type": "City",
-        "name": "Fremont",
-        "containedInPlace": {
-          "@type": "State",
-          "name": "California"
-        }
-      }
-    ],
-    "geo": {
-      "@type": "GeoCoordinates",
-      "latitude": "37.3382",
-      "longitude": "-121.8863"
+    "telephone": BUSINESS_PHONE_E164,
+    "email": BUSINESS_EMAIL,
+    "areaServed": areaServedSchema,
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "San Jose",
+      "addressRegion": "CA",
+      "addressCountry": "US"
     },
     "openingHoursSpecification": [
       {
         "@type": "OpeningHoursSpecification",
         "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-        "opens": "09:00",
-        "closes": "17:00"
+        "opens": BUSINESS_HOURS.opens,
+        "closes": BUSINESS_HOURS.closes
       }
     ],
     "sameAs": [
       "https://www.facebook.com/ohanatherapies/",
-      "https://www.linkedin.com/company/ohana-therapies",
-      "https://www.yelp.com/biz/ohana-therapies-san-jose"
+      "https://www.linkedin.com/company/ohana-therapies"
     ],
     "hasOfferCatalog": {
       "@type": "OfferCatalog",
@@ -101,7 +80,7 @@ const SEO = ({
           "itemOffered": {
             "@type": "Service",
             "name": "In-Home ABA Therapy",
-            "description": "Personalized applied behavior analysis therapy conducted in your home in San Jose and Santa Clara"
+            "description": `Personalized applied behavior analysis therapy conducted in your home in ${SERVICE_AREA_SHORT}`
           }
         },
         {
@@ -124,15 +103,21 @@ const SEO = ({
     }
   };
 
+  const extraSchemas = Array.isArray(structuredData)
+    ? structuredData
+    : structuredData
+      ? [structuredData]
+      : [];
+
   return (
     <>
-      <link rel="alternate" href="https://www.ohanatherapies.com/llms.txt" type="text/plain" title="LLMs Text" />
-      <link rel="alternate" href="https://www.ohanatherapies.com/llms.txt" hrefLang="en" />
+      <link rel="alternate" href={`${BUSINESS_URL}/llms.txt`} type="text/plain" title="LLMs Text" />
+      <link rel="alternate" href={`${BUSINESS_URL}/llms.txt`} hrefLang="en" />
       <Helmet>
       {/* Basic Meta Tags */}
       <title>{title}</title>
       <meta name="description" content={description} />
-      <meta name="keywords" content={keywords} />
+      {keywords ? <meta name="keywords" content={keywords} /> : null}
       <meta name="viewport" content="width=device-width, initial-scale=1" />
       <meta charSet="utf-8" />
       <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
@@ -144,37 +129,34 @@ const SEO = ({
       <meta property="og:type" content={type} />
       <meta property="og:url" content={canonicalUrl} />
       <meta property="og:locale" content="en_US" />
-      <meta property="og:site_name" content="Ohana Therapies" />
-      {image && <meta property="og:image" content={image} />}
-      {image && <meta property="og:image:alt" content={title} />}
+      <meta property="og:site_name" content={BUSINESS_NAME} />
+      <meta property="og:image" content={shareImage} />
+      <meta property="og:image:alt" content={title} />
       
       {/* Twitter Card */}
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={title} />
       <meta name="twitter:description" content={description} />
-      {image && <meta name="twitter:image" content={image} />}
-      {image && <meta name="twitter:image:alt" content={title} />}
+      <meta name="twitter:image" content={shareImage} />
+      <meta name="twitter:image:alt" content={title} />
       
       {/* Additional Meta Tags */}
-      <meta name="author" content="Ohana Therapies" />
-      <meta name="revisit-after" content="7 days" />
+      <meta name="author" content={BUSINESS_NAME} />
       <meta name="language" content="English" />
       <meta name="geo.region" content="US-CA" />
-      <meta name="geo.placename" content="San Jose, Santa Clara" />
-      <meta name="geo.position" content="37.3382;-121.8863" />
-      <meta name="ICBM" content="37.3382, -121.8863" />
+      <meta name="geo.placename" content={SERVICE_AREA_SHORT} />
       
-      {/* Core LocalBusiness Schema - Always Include */}
+      {/* Core LocalBusiness / MedicalBusiness Schema - Always Include */}
       <script type="application/ld+json">
         {JSON.stringify(localBusinessSchema)}
       </script>
       
       {/* Additional Structured Data */}
-      {structuredData && (
-        <script type="application/ld+json">
-          {JSON.stringify(structuredData)}
+      {extraSchemas.map((schema, index) => (
+        <script type="application/ld+json" key={`structured-data-${index}`}>
+          {JSON.stringify(schema)}
         </script>
-      )}
+      ))}
       
       {/* Breadcrumb Schema */}
       {breadcrumbSchema && (
@@ -187,4 +169,4 @@ const SEO = ({
   );
 };
 
-export default SEO; 
+export default SEO;

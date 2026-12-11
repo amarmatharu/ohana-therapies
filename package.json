@@ -50,7 +50,8 @@
       "/waitlist",
       "/aba-therapy-san-jose",
       "/aba-therapy-santa-clara",
-      "/aba-therapy-fremont"
+      "/aba-therapy-fremont",
+      "/aba-therapy-milpitas"
     ],
     "puppeteerArgs": [
       "--no-sandbox",

@@ -2,6 +2,13 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import '../assets/css/style.css';
 import locations from '../data/locations';
+import {
+  BUSINESS_EMAIL,
+  BUSINESS_HOURS,
+  BUSINESS_PHONE_DISPLAY,
+  BUSINESS_PHONE_TEL,
+  SERVICE_AREA_SHORT,
+} from '../constants/business';
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -18,8 +25,8 @@ const Footer = () => {
             <div className="footer_col">
               <h3 className="footer_heading">Ohana Therapies</h3>
               <p className="footer_description">
-                Expert ABA therapy services for families in San Jose, Santa Clara, and the Bay Area. 
-                Compassionate, in-home care that makes a difference.
+                In-home ABA therapy for families in {SERVICE_AREA_SHORT}.
+                Compassionate, family-centered care delivered where your child is most comfortable.
               </p>
               <div className="footer_badge">
                 <span className="footer_badge_icon">✓</span>
@@ -69,20 +76,20 @@ const Footer = () => {
               <h4 className="footer_heading">Contact Us</h4>
               <ul className="footer_contact">
                 <li>
-                  <span className="contact_icon">📞</span>
-                  <a href="tel:4849850189">(484) 985-0189</a>
+                  <span className="contact_icon" aria-hidden="true">☎</span>
+                  <a href={`tel:${BUSINESS_PHONE_TEL}`}>{BUSINESS_PHONE_DISPLAY}</a>
                 </li>
                 <li>
-                  <span className="contact_icon">✉️</span>
-                  <a href="mailto:info@ohanatherapies.com">info@ohanatherapies.com</a>
+                  <span className="contact_icon" aria-hidden="true">✉</span>
+                  <a href={`mailto:${BUSINESS_EMAIL}`}>{BUSINESS_EMAIL}</a>
                 </li>
                 <li>
-                  <span className="contact_icon">📍</span>
-                  <span>Serving San Jose, Santa Clara & Bay Area</span>
+                  <span className="contact_icon" aria-hidden="true">⌂</span>
+                  <span>Serving {SERVICE_AREA_SHORT}</span>
                 </li>
                 <li>
-                  <span className="contact_icon">🕐</span>
-                  <span>Mon-Fri: 8:00 AM - 6:00 PM</span>
+                  <span className="contact_icon" aria-hidden="true">◷</span>
+                  <span>{BUSINESS_HOURS.footerLabel}</span>
                 </li>
               </ul>
               

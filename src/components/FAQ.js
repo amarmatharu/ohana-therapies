@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import '../assets/css/faq.css';
+import { INSURANCE_PLANS_SHORT, SERVICE_AREA_AND, SERVICE_AREA_SHORT } from '../constants/business';
 
 const faqs = [
   {
@@ -8,14 +9,14 @@ const faqs = [
       'ABA (Applied Behavior Analysis) is an evidence-based therapy that uses proven techniques to help children with autism build communication, social, and daily-living skills while reducing challenging behaviors. It is widely recognized as a leading treatment for autism spectrum disorder.',
   },
   {
-    question: 'Do you offer in-home ABA therapy in San Jose and Santa Clara?',
+    question: `Do you offer in-home ABA therapy in ${SERVICE_AREA_SHORT}?`,
     answer:
-      'Yes. Ohana Therapies provides in-home ABA therapy throughout San Jose, Santa Clara, and the greater Bay Area, so your child can learn in the comfortable, familiar environment of your own home.',
+      `Yes. Ohana Therapies provides fully in-home ABA therapy in ${SERVICE_AREA_AND}. Our therapists come to your home — there is no public clinic — so your child can learn in a familiar environment.`,
   },
   {
     question: 'Does insurance cover ABA therapy?',
     answer:
-      'Many major insurance plans cover ABA therapy. We work with providers including Santa Clara Family Health Plan, Cigna, and Anthem, and our team handles the insurance paperwork so you can focus on your child’s progress.',
+      `We currently work with ${INSURANCE_PLANS_SHORT}. Our team handles the insurance paperwork so you can focus on your child’s progress. Don’t see your plan listed? Contact us — we may still be able to help as our network expands.`,
   },
   {
     question: 'How is each ABA therapy plan created?',
@@ -53,7 +54,7 @@ const FAQ = () => {
             <h2 className="sec_titel_text">Frequently Asked <span>Questions</span></h2>
           </div>
           <p className="dummy_text">
-            Answers to common questions about ABA therapy in San Jose and Santa Clara.
+            Answers to common questions about in-home ABA therapy in {SERVICE_AREA_SHORT}.
           </p>
         </div>
 

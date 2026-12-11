@@ -3,28 +3,25 @@ import '../assets/css/style.css';
 import insurance1 from '../assets/images/insurances-1.png';
 import insurance2 from '../assets/images/insurances-2.png';
 import insurance3 from '../assets/images/insurances-3.png';
+import {
+  INSURANCE_PLANS,
+  SERVICE_AREA_AND,
+  SERVICE_AREA_SHORT,
+  areaServedSchema,
+} from '../constants/business';
 
 const Insurance = () => {
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "Service",
     "name": "ABA Therapy Insurance Coverage",
-    "description": "We accept Santa Clara Family Health Plan, Cigna, and Anthem insurance for ABA therapy services in San Jose and Santa Clara, CA.",
+    "description": `We accept ${INSURANCE_PLANS.join(', ')} for in-home ABA therapy services in ${SERVICE_AREA_AND}, CA.`,
     "provider": {
       "@type": "Organization",
       "name": "Ohana Therapies"
     },
-    "paymentAccepted": ["Santa Clara Family Health Plan", "Cigna", "Anthem"],
-    "areaServed": [
-      {
-        "@type": "City",
-        "name": "San Jose"
-      },
-      {
-        "@type": "City",
-        "name": "Santa Clara"
-      }
-    ]
+    "paymentAccepted": INSURANCE_PLANS,
+    "areaServed": areaServedSchema
   };
 
   return (
@@ -38,10 +35,10 @@ const Insurance = () => {
               <span className="insurance_badge_icon">✓</span>
               <span className="insurance_badge_text">Insurance Accepted</span>
             </div>
-            <h2 className="insurance_title">We Accept Multiple Insurance Plans</h2>
+            <h2 className="insurance_title">Insurance Plans We Accept</h2>
             <p className="insurance_subtitle">
-              Making quality ABA therapy accessible to families in San Jose, Santa Clara, and the Bay Area. 
-              We handle all the insurance paperwork so you can focus on your child's progress.
+              Making quality ABA therapy accessible to families in {SERVICE_AREA_SHORT}.
+              We handle the insurance paperwork so you can focus on your child's progress.
             </p>
           </div>
           
@@ -74,7 +71,7 @@ const Insurance = () => {
           
           <div className="insurance_expanding">
             <div className="expanding_content">
-              <div className="expanding_icon">🔄</div>
+              <div className="expanding_icon" aria-hidden="true">+</div>
               <h3 className="expanding_title">Expanding Insurance Network</h3>
               <p className="expanding_text">
                 We're actively working to accept additional insurance providers. 
@@ -98,4 +95,3 @@ const Insurance = () => {
 };
 
 export default Insurance;
-
